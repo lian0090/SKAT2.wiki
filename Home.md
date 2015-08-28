@@ -59,7 +59,7 @@ P3D0=P3D.NULL(y,X0=X1,G=G)
 #### GWAS for only one SNP
 ```R
 GWAS.P3D(Xt=Z1[,1],P3D0=P3D0)
-```R
+```
 #### GWAS for many SNPs 
 GWAS.P3D will automatically correct for multiple test by effective number of independent tests (Li and Ji 2005)
 ```R
