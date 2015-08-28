@@ -131,3 +131,13 @@ SKAT2 is not available on [CRAN](http://cran.r-project.org/) yet. However, it ca
 2. Load `devtools` package: `library(devtools)`
 3. Install `BGData` package from GitHub: `install_github('lian0090/SKAT2')`
 4. Load `SKAT2` package: `library(SKAT2)`
+
+## Possible Problems during installation
+### OS X Mavericks
+error ld: library not found for -lgfortran 
+Solutions:
+open terminal and type:
+```
+curl -O http://r.research.att.com/libs/gfortran-4.8.2-darwin13.tar.bz2
+sudo tar fvxz gfortran-4.8.2-darwin13.tar.bz2 -C /
+```
