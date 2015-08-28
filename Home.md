@@ -45,8 +45,7 @@ out$p.Score
 [1] 0.7949267
 ```
 
-# Test markers as fixed effects
-## we used the P3D method (population structure previously determined)
+# Test markers as fixed effects with P3D method (population structure previously determined)
 ### Step 1,  fit the NULL model to get the population parameters
 Method (1), saves time if Eigen decomposition of G is already computed
 ```R
