@@ -46,8 +46,25 @@ out$p.Score
 ```
 
 ## Test markers as fixed effects with P3D method (population structure previously determined)
+
+### data preparation
+```R
+library(SKAT2)
+data(mouse)
+n=500
+p=20 #work with a window of 20 markers
+pheno=mouse.pheno[1:n,]
+Z1=mouse.X[1:n,1:p]
+X=cbind(model.matrix(~pheno$GENDER)[,-1],pheno$CageDensity)
+X1=cbind(1,model.matrix(~pheno$GENDER)[,-1],pheno$CageDensity)
+y=pheno$Obesity.BMI
+```
+
 ### Step 1,  fit the NULL model to get the population parameters
 Method (1), saves time if Eigen decomposition of G is already computed
+* `y` is the phenotype
+* `X0` is any fixed effect in the model that is not being tested
+* `G` is the Genomic matrix or the Eigen decomposition of the Genomic matrix (`eigenG=getEigenG(G)`)
 ```R
 P3D0=P3D.NULL(y,X0=X1,G=eigenG)
 ```
