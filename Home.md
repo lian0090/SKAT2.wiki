@@ -64,6 +64,8 @@ GWAS.P3D(Xt=Z1[,1],P3D0=P3D0)
 GWAS.P3D will automatically correct for multiple test by effective number of independent tests (Li and Ji 2005)
 ```R
 GWAS.P3D(Xt=Z1,P3D0=P3D0)
+```
+```R
 effetive number of test is  3.9999 
 $Me
 [1] 3.9999
