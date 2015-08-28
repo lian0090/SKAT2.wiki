@@ -47,7 +47,11 @@ out$p.Score
 ### Example 2: test single SNPs by P3D method (population structure previously determined)
 ```R
 ##
+eigenG=getEigenG(G)
 Var=P3D.NULL(y,X0=X1,eigenG=eigenG)
+## only test a single SNP
+GWAS.P3D(y,X0=X1,Xt=Z1[,1],Var,eigenG)
+
 ##p-vlaue for single SNP test while correction for multiple test by effective number of independent tests
 GWAS.P3D(y,X0=X1,Xt=Z1,Var,eigenG,multipleCorrection=T)
 effetive number of test is  3.9999 
