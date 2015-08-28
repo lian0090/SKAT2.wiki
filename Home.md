@@ -43,10 +43,11 @@ out$p.SKAT$p.value
 [1] 0.9084086
 out$p.Score
 [1] 0.7949267
+```
 
 # Test markers as fixed effects
 ## we used the P3D method (population structure previously determined)
-### First, fit the NULL model to get the population parameters
+### Step 1,  fit the NULL model to get the population parameters
 Method (1), saves time if Eigen decomposition of G is already computed
 ```R
 P3D0=P3D.NULL(y,X0=X1,G=eigenG)
@@ -55,9 +56,9 @@ or Method (2)
 ```R
 P3D0=P3D.NULL(y,X0=X1,G=G)
 ```
-### Second 
+### Step 2,  get p-values for one or all the markers using GWAS.P3D
 ```R
-### get p-values for one or all the markers using GWAS.P3D
+
 #### GWAS for only one SNP
 GWAS.P3D(Xt=Z1[,1],P3D0=P3D0)
 
