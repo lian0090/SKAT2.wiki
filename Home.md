@@ -45,7 +45,7 @@ out$p.Score
 [1] 0.7949267
 ```
 
-# Test markers as fixed effects with P3D method (population structure previously determined)
+## Test markers as fixed effects with P3D method (population structure previously determined)
 ### Step 1,  fit the NULL model to get the population parameters
 Method (1), saves time if Eigen decomposition of G is already computed
 ```R
@@ -56,13 +56,13 @@ or Method (2)
 P3D0=P3D.NULL(y,X0=X1,G=G)
 ```
 ### Step 2,  get p-values for one or all the markers using GWAS.P3D
-```R
-
 #### GWAS for only one SNP
+```R
 GWAS.P3D(Xt=Z1[,1],P3D0=P3D0)
-
+```R
 #### GWAS for many SNPs 
-##GWAS.P3D will automatically correct for multiple test by effective number of independent tests (Li and Ji 2005)
+GWAS.P3D will automatically correct for multiple test by effective number of independent tests (Li and Ji 2005)
+```R
 GWAS.P3D(Xt=Z1,P3D0=P3D0)
 effetive number of test is  3.9999 
 $Me
@@ -71,7 +71,7 @@ $Me
 $p.value
  [1] 3.291389 3.291389 2.360439 3.291389 1.829182 3.291389 3.278285 2.804308 3.537566 3.439972 3.237233
 [12] 3.664625 3.278372 3.278372 3.425481 1.928127 3.823315 2.168132 2.147743 3.922255
-
+```
 ## Installation
 
 SKAT2 is not available on [CRAN](http://cran.r-project.org/) yet. However, it can be installed directly from GitHub using the [devtools](https://github.com/hadley/devtools) package.
