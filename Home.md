@@ -44,25 +44,6 @@ out$p.SKAT$p.value
 out$p.Score
 [1] 0.7949267
 
-### Example 2: test single SNPs by P3D method (population structure previously determined)
-```R
-##
-eigenG=getEigenG(G)
-P3D0=P3D.NULL(y,X0=X1,eigenG=eigenG)
-## GWAS for only one SNP
-GWAS.P3D(Xt=Z1[,1],P3D0=P3D0)
-
-## GWAS for many SNPs 
-##GWAS.P3D will automatically correct for multiple test by effective number of independent tests (Li and Ji 2005)
-GWAS.P3D(Xt=Z1,P3D0=P3D0)
-effetive number of test is  3.9999 
-$Me
-[1] 3.9999
-
-$p.value
- [1] 3.291389 3.291389 2.360439 3.291389 1.829182 3.291389 3.278285 2.804308 3.537566 3.439972 3.237233
-[12] 3.664625 3.278372 3.278372 3.425481 1.928127 3.823315 2.168132 2.147743 3.922255
-
 
 
 ## Installation
