@@ -23,6 +23,7 @@ Z1=mouse.X[1:n,1:p]
 X=cbind(model.matrix(~pheno$GENDER)[,-1],pheno$CageDensity)
 X1=cbind(1,model.matrix(~pheno$GENDER)[,-1],pheno$CageDensity)
 y=pheno$Obesity.BMI
+
 ##test the window of SNPs (Z1)
 out=testWindow(y,X=X1,Zt=Z1)
 out$p.SKAT$p.value
@@ -58,6 +59,8 @@ Z1=mouse.X[1:n,1:p]
 X=cbind(model.matrix(~pheno$GENDER)[,-1],pheno$CageDensity)
 X1=cbind(1,model.matrix(~pheno$GENDER)[,-1],pheno$CageDensity)
 y=pheno$Obesity.BMI
+G=tcrossprod(scale(mouse.X[1:n,],T,F))
+eigenG=getEigenG(G)
 ```
 
 ### Step 1,  fit the NULL model to get the population parameters
