@@ -48,12 +48,13 @@ out$p.Score
 ```R
 ##
 eigenG=getEigenG(G)
-Var=P3D.NULL(y,X0=X1,eigenG=eigenG)
-## only test a single SNP
-GWAS.P3D(y,X0=X1,Xt=Z1[,1],Var,eigenG)
+P3D0=P3D.NULL(y,X0=X1,eigenG=eigenG)
+## GWAS for only one SNP
+GWAS.P3D(Xt=Z1[,1],P3D0=P3D0)
 
-##p-vlaue for single SNP test while correction for multiple test by effective number of independent tests
-GWAS.P3D(y,X0=X1,Xt=Z1,Var,eigenG,multipleCorrection=T)
+## GWAS for many SNPs 
+##GWAS.P3D will automatically correct for multiple test by effective number of independent tests (Li and Ji 2005)
+GWAS.P3D(Xt=Z1,P3D0=P3D0)
 effetive number of test is  3.9999 
 $Me
 [1] 3.9999
@@ -62,16 +63,6 @@ $p.value
  [1] 3.291389 3.291389 2.360439 3.291389 1.829182 3.291389 3.278285 2.804308 3.537566 3.439972 3.237233
 [12] 3.664625 3.278372 3.278372 3.425481 1.928127 3.823315 2.168132 2.147743 3.922255
 
-
-##p-vlaue for single SNP test without correcting for multiple test.
-GWAS.P3D(y,X0=X1,Xt=Z1,Var,eigenG,multipleCorrection=F)
- $Me
-[1] 1
-
-$p.value
- [1] 0.8228677 0.8228677 0.5901245 0.8228677 0.4573068 0.8228677 0.8195918 0.7010945 0.8844135 0.8600145
-[11] 0.8093284 0.9161791 0.8196136 0.8196136 0.8563917 0.4820437 0.9558526 0.5420465 0.5369492 0.9805883
- 
 
 
 ## Installation
