@@ -61,10 +61,10 @@ y=pheno$Obesity.BMI
 ```
 
 ### Step 1,  fit the NULL model to get the population parameters
-Method (1), saves time if Eigen decomposition of G is already computed
 * `y` is the phenotype
 * `X0` is any fixed effect in the model that is not being tested
 * `G` is the Genomic matrix or the Eigen decomposition of the Genomic matrix (`eigenG=getEigenG(G)`)
+Method (1), saves time if Eigen decomposition of G is already computed
 ```R
 P3D0=P3D.NULL(y,X0=X1,G=eigenG)
 ```
