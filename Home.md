@@ -29,7 +29,7 @@ out$p.SKAT$p.value
 [1] 0.6564919
 ##test Z1, but account for genetic background
 G=tcrossprod(scale(mouse.X[1:n,],T,F))
-eigenG=getEigenZd(Kd=G)
+eigenG=getEigenG(G)
 out=testWindow(y,X=X1,Zt=Z1,eigenG=eigenG)
 out$p.SKAT$p.value
 [1] 0.9073509
