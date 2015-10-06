@@ -89,7 +89,7 @@ $p.value
 #### GWAS for many SNPs 
 GWAS.P3D will automatically correct for multiple test by effective number of independent tests (Li and Ji 2005)
 ```R
-GWAS.P3D(Xt=Z1,P3D0=P3D0)
+GWAS.P3D(y=y,Xt=Z1,G=eigenG)
 ```
 Output
 ```R
@@ -103,7 +103,7 @@ $p.value
 ```
 #### GWAS for many SNPs, Turn off the multiple test correction.
 ```R
-GWAS.P3D(Xt=Z1,P3D0=P3D0,multipleCorrection=F)
+GWAS.P3D(y=y,Xt=Z1,G=eigenG,multipleCorrection=F)
 ```
 output
 ```R
