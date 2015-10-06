@@ -65,21 +65,18 @@ eigenG=getEigenG(G)
 
 ### Step 1,  fit the NULL model to get the population parameters
 * `y` is the phenotype
-* `X0` is any fixed effect in the model that is not being tested
+* `X0` is any fixed effect in the model that is not being tested, if not specified, an intercept will be included as X0
+* `Xt` is the marker incidence matrix
 * `G` is the Genomic matrix or the Eigen decomposition of the Genomic matrix (`eigenG=getEigenG(G)`)
 Method (1), saves time if Eigen decomposition of G is already computed
 ```R
-P3D0=P3D.NULL(y,X0=X1,G=eigenG)
+GWAS.P3D(y=y,Xt=Z1[,1],G=G)
 ```
 or Method (2) 
 ```R
-P3D0=P3D.NULL(y,X0=X1,G=G)
+GWAS.P3D(y=y,Xt=Z1[,1],G=eigenG)
 ```
-### Step 2,  get p-values for one or all the markers using GWAS.P3D
-#### GWAS for only one SNP
-```R
-GWAS.P3D(Xt=Z1[,1],P3D0=P3D0)
-```
+
 Output
 ```R
 $Me
