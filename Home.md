@@ -25,13 +25,13 @@ X1=cbind(1,model.matrix(~pheno$GENDER)[,-1],pheno$CageDensity)
 y=pheno$Obesity.BMI
 
 ##test the window of SNPs (Z1)
-out=testWindow(y,X=X1,Zt=Z1)
+out=GWAS.SW(y,X0=X1,Xt=Z1)
 out$p.SKAT$p.value
 [1] 0.6564919
 ##test Z1, but account for genetic background
 G=tcrossprod(scale(mouse.X[1:n,],T,F))
 eigenG=getEigenG(G)
-out=testWindow(y,X=X1,Zt=Z1,eigenG=eigenG)
+out=GWAS.SW(y,X0=X1,Xt=Z1,G=eigenG)
 out$p.SKAT$p.value
 [1] 0.9073509
 out$p.Score
