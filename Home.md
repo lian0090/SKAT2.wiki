@@ -39,7 +39,7 @@ out$p.Score
 
 
 ##test Z1, but remove Z1 from the genetic background
-out=testWindow(y,X=X1,Zt=Z1,eigenG=eigenG,removeZtFromG=T)
+out=GWAS.SW(y,X=X1,Xt=Z1,G=eigenG,removeXtFromG=T)
 out$p.SKAT$p.value
 [1] 0.9084086
 out$p.Score
