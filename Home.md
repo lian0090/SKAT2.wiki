@@ -39,7 +39,7 @@ out$p.Score
 
 
 ##test Z1, but remove Z1 from the genetic background
-out=GWAS.SW(y,X=X1,Xt=Z1,G=eigenG,removeXtFromG=T)
+out=GWAS.SW(y,X0=X1,Xt=Z1,G=eigenG,removeXtFromG=T)
 out$p.SKAT$p.value
 [1] 0.9084086
 out$p.Score
@@ -70,11 +70,11 @@ eigenG=getEigenG(G)
 * `G` is the Genomic matrix or the Eigen decomposition of the Genomic matrix (`eigenG=getEigenG(G)`)
 Method (1), saves time if Eigen decomposition of G is already computed
 ```R
-GWAS.P3D(y=y,Xt=Z1[,1],G=G)
+GWAS.P3D(y=y,X0=X1,Xt=Z1[,1],G=G)
 ```
 or Method (2) 
 ```R
-GWAS.P3D(y=y,Xt=Z1[,1],G=eigenG)
+GWAS.P3D(y=y,X0=X1,Xt=Z1[,1],G=eigenG)
 ```
 
 Output
@@ -89,7 +89,7 @@ $p.value
 #### GWAS for many SNPs 
 GWAS.P3D will automatically correct for multiple test by effective number of independent tests (Li and Ji 2005)
 ```R
-GWAS.P3D(y=y,Xt=Z1,G=eigenG)
+GWAS.P3D(y=y,X0=X1,Xt=Z1,G=eigenG)
 ```
 Output
 ```R
@@ -103,7 +103,7 @@ $p.value
 ```
 #### GWAS for many SNPs, Turn off the multiple test correction.
 ```R
-GWAS.P3D(y=y,Xt=Z1,G=eigenG,multipleCorrection=F)
+GWAS.P3D(y=y,X0=X1,Xt=Z1,G=eigenG,multipleCorrection=F)
 ```
 output
 ```R
