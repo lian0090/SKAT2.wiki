@@ -12,10 +12,10 @@ y=pheno$Obesity.BMI
 
 ## Usage
 `getLoglik(Var,y,X,Z=list())`
-`Var`: current values of variance. The first element of Var is for error variance, the rest are for the elements of Z.
-`y`: phenotype
-`X`: incidence matrix for fixed effects
-`Z`: a list of incidence matrix for random effects. If there are two random components, Z will be a list of two. 
+    `Var`: current values of variance. The first element of Var is for error variance, the rest are for the elements of Z.
+    `y`: phenotype
+    `X`: incidence matrix for fixed effects
+    `Z`: a list of incidence matrix for random effects. If there are two random components, Z will be a list of two. 
 
 
 ```R
