@@ -10,7 +10,14 @@ X=cbind(1,model.matrix(~pheno$GENDER)[,-1],pheno$CageDensity)
 y=pheno$Obesity.BMI
 ```
 
-The first element of Var is for error variance, the rest are for the elements of Z.
+## Usage
+`getLoglik(Var,y,X,Z=list())`
+`Var`: current values of variance. The first element of Var is for error variance, the rest are for the elements of Z.
+`y`: phenotype
+`X`: incidence matrix for fixed effects
+`Z`: a list of incidence matrix for random effects. If there are two random components, Z will be a list of two. 
+
+
 ```R
 getLoglik(Var=c(0.1,0.1),y=y,X=X,Z=list(Z1))
 [1] 2022.239
