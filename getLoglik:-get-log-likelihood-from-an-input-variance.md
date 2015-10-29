@@ -10,7 +10,7 @@ y=pheno$Obesity.BMI
 ```
 
 The first element of Var is for error variance, the rest are for the elements of Z.
-```
+```R
 getLoglik(Var=c(0.1,0.1),y=y,X=X,Z=list(Z1))
 [1] 2022.239
 getLoglik(Var=c(0.1,0.1,0.1),y=y,X=X,Z=list(Z1,Z2))
