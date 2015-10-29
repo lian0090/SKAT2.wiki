@@ -1,4 +1,5 @@
 ```R
+install_github("lian0090/SKAT2")
 library(SKAT2)
 data(mouse)
 pheno=mouse.pheno
