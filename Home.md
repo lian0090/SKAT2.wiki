@@ -31,15 +31,24 @@ out$p.SKAT$p.value
 ##test Z1, but account for genetic background
 G=tcrossprod(scale(mouse.X[1:n,],T,F))
 eigenG=getEigenG(G)
-out=GWAS.SW(y,X0=X1,Xt=Z1,G=eigenG)
+out=GWAS.SW(y,X0=X1,Zt=Z1,G=eigenG)
 out$p.SKAT$p.value
 [1] 0.9073509
 out$p.Score
 [1] 0.7959557
+out$fit0$outVar
+out$fit0$outVar$var_e
+      var_e 
+0.002809773 
+
+$fit0$outVar$taud
+        taud 
+9.745259e-08 
+```
 
 
 ##test Z1, but remove Z1 from the genetic background
-out=GWAS.SW(y,X0=X1,Xt=Z1,G=eigenG,removeXtFromG=T)
+out=GWAS.SW(y,X0=X1,Zt=Z1,G=eigenG,removeZtFromG=T)
 out$p.SKAT$p.value
 [1] 0.9084086
 out$p.Score
