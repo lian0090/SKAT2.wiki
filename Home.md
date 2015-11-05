@@ -27,14 +27,14 @@ y=pheno$Obesity.BMI
 ##test the window of SNPs (Z1)
 fit0=fitNULL(y,X=X1)
 out=testZ(fit0,Zt=Z1,method="SKAT")
-out$p.SKAT$p.value
+out$p.SKAT
 [1] 0.6564919
 ##test Z1, but account for genetic background
 G=tcrossprod(scale(mouse.X[1:n,],T,F))
 eigenG=getEigenG(G)
 fit0=fitNULL(y,X=X1,Z=list(eigenG))
 out=testZ(fit0,Zt=Z1,method=c("SKAT","Score"))
-out$p.SKAT$p.value
+out$p.SKAT
 [1] 0.9073509
 out$p.Score
 [1] 0.7959557
