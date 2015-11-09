@@ -12,40 +12,6 @@
  
 ## Examples
 
-### Example 1: testing a window of markers by SKAT or Score Test
-```R
-library(SKAT2)
-data(mouse)
-n=500
-p=20 #work with a window of 20 markers
-pheno=mouse.pheno[1:n,]
-Z1=mouse.X[1:n,1:p]
-X=cbind(model.matrix(~pheno$GENDER)[,-1],pheno$CageDensity)
-X1=cbind(1,model.matrix(~pheno$GENDER)[,-1],pheno$CageDensity)
-y=pheno$Obesity.BMI
-
-##test the window of SNPs (Z1)
-fit0=fitNULL(y,X=X1)
-out=testZ(fit0,Zt=Z1,method="SKAT")
-out$p.SKAT
-[1] 0.6564919
-##test Z1, but account for genetic background
-G=tcrossprod(scale(mouse.X[1:n,],T,F))
-eigenG=getEigenG(G)
-fit0=fitNULL(y,X=X1,Z=list(eigenG))
-out=testZ(fit0,Zt=Z1,method=c("SKAT","Score"))
-out$p.SKAT
-[1] 0.9073509
-out$p.Score
-[1] 0.7959557
-fit0$Var
-        VarE         VarG 
-2.809773e-03 9.745259e-08  
-```
-
-
-## Test markers as fixed effects with P3D method (population structure previously determined)
-
 ### data preparation
 ```R
 library(SKAT2)
@@ -53,35 +19,110 @@ data(mouse)
 n=500
 p=20 #work with a window of 20 markers
 pheno=mouse.pheno[1:n,]
-Z1=mouse.X[1:n,1:p]
-X=cbind(model.matrix(~pheno$GENDER)[,-1],pheno$CageDensity)
-X1=cbind(1,model.matrix(~pheno$GENDER)[,-1],pheno$CageDensity)
+Z1=mouse.X[1:n,1:20]
+Z2=mouse.X[1:n,21:60]
+X1=cbind(model.matrix(~pheno$GENDER)[,-1],pheno$CageDensity)
 y=pheno$Obesity.BMI
 G=tcrossprod(scale(mouse.X[1:n,],T,F))
 eigenG=getEigenG(G)
 ```
 
-### Step 1,  fit the NULL model to get the population parameters
-* `y` is the phenotype
-* `X0` is any fixed effect in the model that is not being tested, if not specified, an intercept will be included as X0
-* `Xt` is the marker incidence matrix
-* `G` is the Genomic matrix or the Eigen decomposition of the Genomic matrix (`eigenG=getEigenG(G)`)
-Method (1), saves time if Eigen decomposition of G is already computed
-```R
-GWAS.P3D(y=y,X0=X1,Xt=Z1[,1],G=G)
-```
-or Method (2) 
-```R
-GWAS.P3D(y=y,X0=X1,Xt=Z1[,1],G=eigenG)
-```
+### Example 1: testing a window of markers by SKAT or Score Test
 
-Output
+##test the window of SNPs (Z1)
 ```R
-$Me
-[1] 1
+fit0=fitNULL(y~X1)
+out=testZ(fit0,Zt=Z1,method="SKAT")
+out$p.value$SKAT
+[1] 0.6564919
+##test Z1, but account for genetic background
+fit0=fitNULL(y~X1+.eigenG(eigenG))
+out=testZ(fit0,Zt=Z1,method=c("SKAT","Score"))
+> out
+$Score
+[1] -412683.1
+
+$sdScore
+[1] 498854.1
 
 $p.value
+$p.value$Score
+[1] 0.7959557
+
+$p.value$SKAT
+[1] 0.9073509
+
+
+$Q
+[1] 57748.11
+
+> fit0$Var
+        VarE         VarG 
+2.809773e-03 9.745259e-08  
+
+fit0=fitNULL(y~X1+.eigenG(eigenG)+(1|Z1))
+> testZ(fit0,Z2,methods=c("Score","SKAT"))
+$Score
+[1] -80410.6
+
+$sdScore
+[1] 163542.7
+
+$p.value
+$p.value$Score
+[1] 0.6885271
+
+$p.value$SKAT
+[1] 0.6145898
+
+
+$Q
+[1] 113228.7
+```
+
+
+## Test markers as fixed effects with P3D method (population structure previously determined)
+
+
+
+### Step 1,  fit the NULL model to get the population parameters
+```R
+fit0=fitNULL(y~X1+.eigenG(eigenG))
+testX(fit0,Xt=Z1[,1])
+```
+Output
+```R
+$p.value
 [1] 0.8228676
+
+> fit0=fitNULL(y~X1+.eigenG(eigenG)+(1|Z1))
+> testX(fit0,Z2[,1])
+$LR
+ SSNP.P3D.LR 
+7.527054e-05 
+
+$p.value
+SSNP.P3D.LR 
+  0.9930778 
+
+$logML0
+SSNP.P3D.LR 
+     628.26 
+
+$logML1
+SSNP.P3D.LR 
+     628.26 
+
+$Var0
+$Var0$SSNP.P3D.LR
+        VarE         VarG        VarW1 
+2.273050e-03 7.077773e-07 2.251884e+02 
+
+
+$Var1
+$Var1$SSNP.P3D.LR
+        VarE         VarG        VarW1 
+2.273050e-03 7.077773e-07 2.251884e+02 
 ```
 
 #### GWAS for many SNPs 
