@@ -33,8 +33,8 @@ eigenG=getEigenG(G)
 ```R
 fit0=fitNULL(y~X1)
 out=testZ(fit0,Zt=Z1,method="SKAT")
-out$p.value$SKAT
-[1] 0.6564919
+    Score      SKAT 
+NA  0.6564919 
 ##test Z1, but account for genetic background
 fit0=fitNULL(y~X1+.eigenG(eigenG))
 out=testZ(fit0,Zt=Z1,method=c("SKAT","Score"))
@@ -61,7 +61,7 @@ $Q
 2.809773e-03 9.745259e-08  
 
 fit0=fitNULL(y~X1+.eigenG(eigenG)+(1|Z1))
-> testZ(fit0,Z2,methods=c("Score","SKAT"))
+testZ(fit0,Z2,methods=c("Score","SKAT"))
 $Score
 [1] -80410.6
 
@@ -128,36 +128,33 @@ $Var1$SSNP.P3D.LR
 #### GWAS for many SNPs 
 GWAS.P3D will automatically correct for multiple test by effective number of independent tests (Li and Ji 2005)
 ```R
-GWAS.P3D(y=y,X0=X1,Xt=Z1,G=eigenG)
-```
-Output
-```R
-effetive number of test is  3.9999 
-$Me
-[1] 3.9999
+p.value=GWAS(y~X1+(1|Z1),MxE.formula=~mouse.X[1:500,1:10])
+p.value=GWAS(y~X1+(1|Z1),MxE.formula=~mouse.X[1:500,1:10]+(1|mouse.X[1:500,1:10]:X1))
+GWAS(y~X1+.eigenG(eigenG),~Z1)
 
-$p.value
- [1] 3.291389 3.291389 2.360439 3.291389 1.829182 3.291389 3.278285 2.804308 3.537566 3.439972 3.237233
-[12] 3.664625 3.278372 3.278372 3.425481 1.928127 3.823315 2.168132 2.147743 3.922255
-```
-#### GWAS for many SNPs, Turn off the multiple test correction.
-```R
-GWAS.P3D(y=y,X0=X1,Xt=Z1,G=eigenG,multipleCorrection=F)
-```
-output
-```R
-$Me
-[1] 1
+> GWAS(y~X1+.eigenG(eigenG),~Z1)
+      SSNP.P3D.LR
+ [1,]   0.8228676
+ [2,]   0.8228676
+ [3,]   0.5901245
+ [4,]   0.8228676
+ [5,]   0.4573069
+ [6,]   0.8228676
+ [7,]   0.8195919
+ [8,]   0.7010945
+ [9,]   0.8844134
+[10,]   0.8600144
+[11,]   0.8093285
+[12,]   0.9161792
+[13,]   0.8196135
+[14,]   0.8196135
+[15,]   0.8563917
+[16,]   0.4820438
+[17,]   0.9558527
+[18,]   0.5420466
+[19,]   0.5369493
+[20,]   0.9805883
 
-$p.value
-    rs3683945_G     rs3707673_G     rs6269442_G     rs6336442_G    rs13475700_A 
-      0.8228676       0.8228676       0.5901245       0.8228676       0.4573069 
-    rs3658242_T    rs13475701_C     rs6198069_G     rs3659303_G     rs3674785_G 
-      0.8228676       0.8195919       0.7010945       0.8844134       0.8600144 
-    rs3677817_G    rs13475705_A    rs13475706_G     rs3710263_G     rs6333200_A 
-      0.8093285       0.9161792       0.8196135       0.8196135       0.8563917 
-   rs13475709_G     rs6298633_G    rs13475710_G gnf01.004.225_A    rs13475712_C 
-      0.4820438       0.9558527       0.5420466       0.5369493       0.9805883 
 ```
 ## Installation
 
