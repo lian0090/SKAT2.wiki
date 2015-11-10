@@ -2,13 +2,9 @@
 
 
 ## Functions implemented in the package
-- `testWindow` returns the p-value and other model fitting results for SKAT and Score test
-    - `y` is a vector for the phenotype (currently only works for quantitative traits) 
-    - `X` is the incidence matrix for fixed effect 
-    - `eigenG` is the Eigenvalue decomposition of of the Genomic relationship matrix. `eigenG` can be obtained by the function `getEigenZd`.The default of eigenG is NULL (No genetic background is involved).
-    - `Zt` the incidence matrix for the random effects to be tested.
-    - `W` is a list of incidence matrices for all the other random effects in the NULL model. For example, if aside from `G`, we still have to fit `W1` and `W2` into the NULL model, `W=list(W1,W2)`. The default is W=NULL.
-   - `removeZtFromG` whether to remove the incidence matrix of the test random effect form the Genomic matrix.The default is False.
+- `testZ`
+- `testX`
+- `GWAS`
  
 ## Examples
 
