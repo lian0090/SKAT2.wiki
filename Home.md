@@ -1,10 +1,26 @@
-#Sequential Kernel Association test and Score test for a window of SNP markers or for a window of Genotype by Environment interaction. 
 
 
 ## Functions implemented in the package
+- `GWAS`: GWAS= function(null.formula, MxE.formula,  setsize=1, sets=NULL, methods = NULL)
+  * null.formula: formula for NULL model 
+  * MxE.formula: formula for marker by environment interaction
+  * setsize: size of the marker window/set to be tested. 
+  * sets: an integer vector the same size as the number of markers. 
+- `fitNULL`
 - `testZ`
 - `testX`
-- `GWAS`
+
+## Basic call of the GWAS function
+ ```R
+ library(SKAT2)
+ data(mouse)
+pheno=mouse.pheno
+y=pheno$Obesity.BMI
+
+GWAS(y~pheno$GENDER,~mouse.X[,1:100])
+ ```
+##It currently does not support NA values well. especially when eigenG is supplied and there is NA value. Cgamma is NA. (tXX,tXZt,... does not exist when kd>n, check the code for Cgamma)
+
  
 ## Examples
 
@@ -12,68 +28,163 @@
 ```R
 library(SKAT2)
 data(mouse)
-n=500
-p=20 #work with a window of 20 markers
-pheno=mouse.pheno[1:n,]
-Z1=mouse.X[1:n,1:20]
-Z2=mouse.X[1:n,21:60]
-X1=cbind(model.matrix(~pheno$GENDER)[,-1],pheno$CageDensity)
-y=pheno$Obesity.BMI
-G=tcrossprod(scale(mouse.X[1:n,],T,F))
-eigenG=getEigenG(G)
+#G=tcrossprod(scale(mouse.X,T,F))
+#eigenG=getEigenG(G)
 ```
 
-### Example 1: testing a window of markers by SKAT or Score Test
-
-##test the window of SNPs (Z1)
+### Example 1: GWAS by SKAT/Score: no random component in the NULL model.
+##compare results with the original SKAT package
+###code from SKAT2
 ```R
-fit0=fitNULL(y~X1)
+GWAS(formula=Obesity.BMI~GENDER,
+GxE.formula=~(1|mouse.X[,1:100]),
+data=mouse.pheno,methods="SKAT")
+           SKAT
+[1,] 0.36181008
+[2,] 0.48028832
+[3,] 0.27704551
+[4,] 0.01444503
+[5,] 0.29171852
+```
+###code for SKAT package
+```R
+obj<-SKAT_Null_Model(Obesity.BMI~GENDER, 
+out_type="C", data=mouse.pheno)
+p=matrix(0,5,1)
+for(i in 1:5){
+Zi=mouse.X[,(i-1)*20+1:20]
+p[i,]=SKAT(Zi, obj, weights=rep(1,ncol(Zi)),
+ is_check_genotype=F)$p.value   }
+> p
+           [,1]
+[1,] 0.36181008
+[2,] 0.48028832
+[3,] 0.27704551
+[4,] 0.01444503
+[5,] 0.29171852
+```
+
+```R
+GWAS(formula=Obesity.BMI~GENDER,GxE.formula=~(1|mouse.X[,1:100]),data=mouse.pheno,methods=c("Score","SKAT"))
+            Score       SKAT
+[1,] 5.332589e-01 0.36181008
+[2,] 7.375804e-01 0.48028832
+[3,] 3.119485e-01 0.27704551
+[4,] 7.072944e-12 0.01444503
+[5,] 3.163844e-01 0.29171852
+```
+
+###Example 2: GWAS by Score: fit cage as random effect in the in the NULL model.
+```R
+mouse.pheno$cage=as.factor(mouse.pheno$cage)
+GWAS(formula=Obesity.BMI~GENDER+(1|cage),GxE.formula=~(1|mouse.X[,1:100]),data=mouse.pheno)
+           Score
+[1,] 0.598052536
+[2,] 0.408630191
+[3,] 0.424617959
+[4,] 0.000140982
+[5,] 0.474230337
+```
+
+###Example 3: GWAS by Score: fit Genomic background in the NULL model
+.G(G) tells the model that G is a Genomic matrix
+```R
+##cage is a 525 level radnom variable. If we fit both (1|cage) and eigenG, it will be extremely slow. Now, I will only fit eigenG, no cage.
+pheno$cage=as.factor(pheno$cage)
+#GWAS(formula=Obesity.BMI~GENDER+.G(mouse.G),GxE.formula=~(1|mouse.X[,1:100]),data=pheno)
+GWAS(formula=Obesity.BMI~GENDER+.eigenG(mouse.eigenG),GxE.formula=~(1|mouse.X[,1:100]),data=mouse.pheno)
+         Score
+[1,] 0.6469787
+[2,] 0.4116452
+[3,] 0.8181726
+[4,] 0.6267310
+[5,] 0.6903958
+```
+###Example 4: GWAS by SKAT/Score: GxE term
+```R
+> GWAS(formula=Obesity.BMI~GENDER+.eigenG(mouse.eigenG),GxE.formula=~(1|mouse.X[,1:100]:GENDER),data=pheno)
+
+           Score
+[1,] 0.337835569
+[2,] 0.003583466
+[3,] 0.299666718
+[4,] 0.797022229
+[5,] 0.348932006
+
+GWAS(formula=Obesity.BMI~GENDER+.eigenG(mouse.eigenG),GxE.formula=~(1|mouse.X[,1:100])+(1|mouse.X[,1:100]:GENDER),data=mouse.pheno)
+           Score
+[1,] 0.337832101
+[2,] 0.003583462
+[3,] 0.299666219
+[4,] 0.797022323
+[5,] 0.348931831
+```
+
+###Example 5: GWAS single markers
+```
+pvalue=GWAS(formula=Obesity.BMI~GENDER+.eigenG(mouse.eigenG),GxE.formula=~mouse.X[,1:100],data=pheno,setsize=1)
+> head(pvalue)
+     SSNP.P3D.LR
+[1,]   0.5685092
+[2,]   0.5962195
+[3,]   0.9435306
+[4,]   0.7538891
+[5,]   0.1313761
+[6,]   0.5962195
+```
+
+
+
+##Work on single marker windows. More general cases. 
+###test the window of SNPs (Z1)
+```R
+Z1=mouse.X[,1:20]
+Z2=mouse.X[,21:40]
+fit0=fitNULL(Obesity.BMI ~GENDER,data=mouse.pheno)
 out=testZ(fit0,Zt=Z1,method="SKAT")
-    Score      SKAT 
-NA  0.6564919 
-##test Z1, but account for genetic background
-fit0=fitNULL(y~X1+.eigenG(eigenG))
-out=testZ(fit0,Zt=Z1,method=c("SKAT","Score"))
 > out
 $Score
-[1] -412683.1
+NULL
 
 $sdScore
-[1] 498854.1
+NULL
 
 $p.value
-$p.value$Score
-[1] 0.7959557
-
-$p.value$SKAT
-[1] 0.9073509
-
+    Score      SKAT 
+       NA 0.3618101 
 
 $Q
-[1] 57748.11
-
-> fit0$Var
-        VarE         VarG 
-2.809773e-03 9.745259e-08  
-
-fit0=fitNULL(y~X1+.eigenG(eigenG)+(1|Z1))
+[1] 6806.817
+library(SKAT2)
+data(mouse)
+Z1=mouse.X[,1:2]
+Z2=mouse.X[,21:40]
+fit0=fitNULL(Obesity.BMI~GENDER+.eigenG(mouse.eigenG)+(1|Z1),data=mouse.pheno)
 testZ(fit0,Z2,methods=c("Score","SKAT"))
 $Score
-[1] -80410.6
+[1] 324618.7
 
 $sdScore
-[1] 163542.7
+[1] 1454048
 
 $p.value
-$p.value$Score
-[1] 0.6885271
-
-$p.value$SKAT
-[1] 0.6145898
-
+    Score      SKAT 
+0.4116698 0.2620787 
 
 $Q
-[1] 113228.7
+[1] 1676088
+library(SKAT2)
+data(mouse)
+Z1=mouse.X[,1:2]
+Z2=mouse.X[,21:40]
+testMat=model.matrix(~-1+Z1:GENDER,data=mouse.pheno)
+####As long as I do not fit Litter together with another random effect, everything works fine
+fit0=fitNULL(Obesity.BMI~GENDER+rnorm(nrow(Z1))+.eigenG(mouse.eigenG)+(1|Z1),data=mouse.pheno)
+testZ(fit0,testMat,methods=c("Score","SKAT"))
+###But whenever I fit Litter together with another random effects, R stops: memory not mapped.
+fit0=fitNULL(Obesity.BMI~Litter+.eigenG(mouse.eigenG)+(1|Z1),data=mouse.pheno)
+testZ(fit0,testMat,methods=c("Score","SKAT"))
+
 ```
 
 
@@ -121,37 +232,7 @@ $Var1$SSNP.P3D.LR
 2.273050e-03 7.077773e-07 2.251884e+02 
 ```
 
-#### GWAS for many SNPs 
-GWAS.P3D will automatically correct for multiple test by effective number of independent tests (Li and Ji 2005)
-```R
-p.value=GWAS(y~X1+(1|Z1),MxE.formula=~mouse.X[1:500,1:10])
-p.value=GWAS(y~X1+(1|Z1),MxE.formula=~mouse.X[1:500,1:10]+(1|mouse.X[1:500,1:10]:X1))
-GWAS(y~X1+.eigenG(eigenG),~Z1)
 
-> GWAS(y~X1+.eigenG(eigenG),~Z1)
-      SSNP.P3D.LR
- [1,]   0.8228676
- [2,]   0.8228676
- [3,]   0.5901245
- [4,]   0.8228676
- [5,]   0.4573069
- [6,]   0.8228676
- [7,]   0.8195919
- [8,]   0.7010945
- [9,]   0.8844134
-[10,]   0.8600144
-[11,]   0.8093285
-[12,]   0.9161792
-[13,]   0.8196135
-[14,]   0.8196135
-[15,]   0.8563917
-[16,]   0.4820438
-[17,]   0.9558527
-[18,]   0.5420466
-[19,]   0.5369493
-[20,]   0.9805883
-
-```
 ## Installation
 
 SKAT2 is not available on [CRAN](http://cran.r-project.org/) yet. However, it can be installed directly from GitHub using the [devtools](https://github.com/hadley/devtools) package.
