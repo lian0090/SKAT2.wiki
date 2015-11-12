@@ -29,7 +29,6 @@ GWAS(y~pheno$GENDER,~mouse.X[,1:100])
 ```R
 library(SKAT2)
 data(mouse)
-pheno=mouse.pheno
 #G=tcrossprod(scale(mouse.X,T,F))
 #eigenG=getEigenG(G)
 ```
