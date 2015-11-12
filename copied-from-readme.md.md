@@ -77,7 +77,7 @@ GWAS(formula=Obesity.BMI~GENDER,GxE.formula=~(1|mouse.X[,1:100]),data=mouse.phen
 
 ###Example 2: GWAS by Score: fit cage as random effect in the in the NULL model.
 ```R
-pheno$cage=as.factor(pheno$cage)
+mouse.pheno$cage=as.factor(mouse.pheno$cage)
 GWAS(formula=Obesity.BMI~GENDER+(1|cage),GxE.formula=~(1|mouse.X[,1:100]),data=mouse.pheno)
            Score
 [1,] 0.598052536
