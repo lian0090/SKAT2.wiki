@@ -1,4 +1,3 @@
-#SKAT/Score test for association mapping 
 
 
 ## Functions implemented in the package
