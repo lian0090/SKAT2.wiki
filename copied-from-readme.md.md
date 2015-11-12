@@ -67,16 +67,16 @@ p[i,]=SKAT(Zi, obj, weights=rep(1,ncol(Zi)),
 ```
 
 ```R
-GWAS(formula=Obesity.BMI~GENDER,GxE.formula=~(1|mouse.X[,1:100]),data=mouse.pheno)
-            Score
-[1,] 5.332589e-01
-[2,] 7.375804e-01
-[3,] 3.119485e-01
-[4,] 7.072944e-12
-[5,] 3.163844e-01
+GWAS(formula=Obesity.BMI~GENDER,GxE.formula=~(1|mouse.X[,1:100]),data=mouse.pheno,methods=c("Score","SKAT"))
+            Score       SKAT
+[1,] 5.332589e-01 0.36181008
+[2,] 7.375804e-01 0.48028832
+[3,] 3.119485e-01 0.27704551
+[4,] 7.072944e-12 0.01444503
+[5,] 3.163844e-01 0.29171852
 ```
 
-###Example 2: GWAS by SKAT/Score: fit Cage in the in the NULL model.
+###Example 2: GWAS by Score: fit cage as random effect in the in the NULL model.
 ```R
 pheno$cage=as.factor(pheno$cage)
 GWAS(formula=Obesity.BMI~GENDER+(1|cage),GxE.formula=~(1|mouse.X[,1:100]),data=mouse.pheno)
@@ -88,7 +88,7 @@ GWAS(formula=Obesity.BMI~GENDER+(1|cage),GxE.formula=~(1|mouse.X[,1:100]),data=m
 [5,] 0.474230337
 ```
 
-###Example 3: GWAS by SKAT/Score: fit Genomic background in the NULL model
+###Example 3: GWAS by Score: fit Genomic background in the NULL model
 .G(G) tells the model that G is a Genomic matrix
 ```R
 ##cage is a 525 level radnom variable. If we fit both (1|cage) and eigenG, it will be extremely slow. Now, I will only fit eigenG, no cage.
