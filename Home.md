@@ -19,7 +19,7 @@ y=pheno$Obesity.BMI
 
 GWAS(y~pheno$GENDER,~mouse.X[,1:100])
  ```
-##It currently does not support NA values well. especially when eigenG is supplied and there is NA value. Cgamma is NA. (tXX,tXZt,... does not exist when kd>n, check the code for Cgamma)
+It currently does not support NA values well. especially when eigenG is supplied and there is NA value. Cgamma is NA. (tXX,tXZt,... does not exist when kd>n, check the code for Cgamma)
 
  
 ## Examples
