@@ -35,6 +35,36 @@ pheno=mouse.pheno
 ```
 
 ### Example 1: GWAS by SKAT/Score: no random component in the NULL model.
+##compare results with the original SKAT package
+###code from SKAT2
+```R
+GWAS(formula=Obesity.BMI~GENDER,
+GxE.formula=~(1|mouse.X[,1:100]),
+data=mouse.pheno,methods="SKAT")
+           SKAT
+[1,] 0.36181008
+[2,] 0.48028832
+[3,] 0.27704551
+[4,] 0.01444503
+[5,] 0.29171852
+```
+###code for SKAT package
+```R
+obj<-SKAT_Null_Model(Obesity.BMI~GENDER, 
+out_type="C", data=mouse.pheno)
+p=matrix(0,5,1)
+for(i in 1:5){
+Zi=mouse.X[,(i-1)*20+1:20]
+p[i,]=SKAT(Zi, obj, weights=rep(1,ncol(Zi)),
+ is_check_genotype=F)$p.value   }
+> p
+           [,1]
+[1,] 0.36181008
+[2,] 0.48028832
+[3,] 0.27704551
+[4,] 0.01444503
+[5,] 0.29171852
+```
 
 ```R
 GWAS(formula=Obesity.BMI~GENDER,GxE.formula=~(1|mouse.X[,1:100]),data=mouse.pheno)
