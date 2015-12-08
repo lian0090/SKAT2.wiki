@@ -37,7 +37,7 @@ data(mouse)
 ###code from SKAT2
 ```R
 GWAS(formula=Obesity.BMI~GENDER,
-GxE.formula=~(1|mouse.X[,1:100]),
+GxE.formula=~.R(mouse.X[,1:100]),
 data=mouse.pheno,methods="SKAT")
            SKAT
 [1,] 0.36181008
@@ -65,7 +65,7 @@ p[i,]=SKAT(Zi, obj, weights=rep(1,ncol(Zi)),
 ```
 
 ```R
-GWAS(formula=Obesity.BMI~GENDER,GxE.formula=~(1|mouse.X[,1:100]),data=mouse.pheno,methods=c("Score","SKAT"))
+GWAS(formula=Obesity.BMI~GENDER,GxE.formula=~.R(mouse.X[,1:100]),data=mouse.pheno,methods=c("Score","SKAT"))
             Score       SKAT
 [1,] 5.332589e-01 0.36181008
 [2,] 7.375804e-01 0.48028832
@@ -77,7 +77,7 @@ GWAS(formula=Obesity.BMI~GENDER,GxE.formula=~(1|mouse.X[,1:100]),data=mouse.phen
 ###Example 2: GWAS by Score: fit cage as random effect in the in the NULL model.
 ```R
 mouse.pheno$cage=as.factor(mouse.pheno$cage)
-GWAS(formula=Obesity.BMI~GENDER+(1|cage),GxE.formula=~(1|mouse.X[,1:100]),data=mouse.pheno)
+GWAS(formula=Obesity.BMI~GENDER+.R(cage),GxE.formula=~.R(mouse.X[,1:100]),data=mouse.pheno)
            Score
 [1,] 0.598052536
 [2,] 0.408630191
@@ -89,10 +89,10 @@ GWAS(formula=Obesity.BMI~GENDER+(1|cage),GxE.formula=~(1|mouse.X[,1:100]),data=m
 ###Example 3: GWAS by Score: fit Genomic background in the NULL model
 .G(G) tells the model that G is a Genomic matrix
 ```R
-##cage is a 525 level radnom variable. If we fit both (1|cage) and eigenG, it will be extremely slow. Now, I will only fit eigenG, no cage.
+##cage is a 525 level radnom variable. If we fit both .R(cage) and eigenG, it will be extremely slow. Now, I will only fit eigenG, no cage.
 pheno$cage=as.factor(pheno$cage)
 #GWAS(formula=Obesity.BMI~GENDER+.G(mouse.G),GxE.formula=~(1|mouse.X[,1:100]),data=pheno)
-GWAS(formula=Obesity.BMI~GENDER+.eigenG(mouse.eigenG),GxE.formula=~(1|mouse.X[,1:100]),data=mouse.pheno)
+GWAS(formula=Obesity.BMI~GENDER+.eigenG(mouse.eigenG),GxE.formula=~.R(mouse.X[,1:100]),data=mouse.pheno)
          Score
 [1,] 0.6469787
 [2,] 0.4116452
@@ -102,7 +102,7 @@ GWAS(formula=Obesity.BMI~GENDER+.eigenG(mouse.eigenG),GxE.formula=~(1|mouse.X[,1
 ```
 ###Example 4: GWAS by SKAT/Score: GxE term
 ```R
-> GWAS(formula=Obesity.BMI~GENDER+.eigenG(mouse.eigenG),GxE.formula=~(1|mouse.X[,1:100]:GENDER),data=pheno)
+> GWAS(formula=Obesity.BMI~GENDER+.eigenG(mouse.eigenG),GxE.formula=~.R(mouse.X[,1:100]:GENDER),data=mouse.pheno)
 
            Score
 [1,] 0.337835569
@@ -111,7 +111,7 @@ GWAS(formula=Obesity.BMI~GENDER+.eigenG(mouse.eigenG),GxE.formula=~(1|mouse.X[,1
 [4,] 0.797022229
 [5,] 0.348932006
 
-GWAS(formula=Obesity.BMI~GENDER+.eigenG(mouse.eigenG),GxE.formula=~(1|mouse.X[,1:100])+(1|mouse.X[,1:100]:GENDER),data=mouse.pheno)
+GWAS(formula=Obesity.BMI~GENDER+.eigenG(mouse.eigenG),GxE.formula=~.R(mouse.X[,1:100])+.R(mouse.X[,1:100]:GENDER),data=mouse.pheno)
            Score
 [1,] 0.337832101
 [2,] 0.003583462
@@ -122,8 +122,8 @@ GWAS(formula=Obesity.BMI~GENDER+.eigenG(mouse.eigenG),GxE.formula=~(1|mouse.X[,1
 
 ###Example 5: GWAS single markers
 ```
-pvalue=GWAS(formula=Obesity.BMI~GENDER+.eigenG(mouse.eigenG),GxE.formula=~mouse.X[,1:100],data=pheno,setsize=1)
-> head(pvalue)
+pvalue=GWAS(formula=Obesity.BMI~GENDER+.eigenG(mouse.eigenG),GxE.formula=~mouse.X[,1:100],data=mouse.pheno,setsize=1)
+> head(pvalue$p.value)
      SSNP.P3D.LR
 [1,]   0.5685092
 [2,]   0.5962195
